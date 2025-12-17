@@ -1,0 +1,386 @@
+{
+	"info": {
+		"_postman_id": "a2970d00-2635-46b2-8e92-7759437043ee",
+		"name": "Translation Manager Service",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "15387083"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Moustafa Alwakil\",\n    \"email\": \"moustafaalwakil@gmail.com\",\n    \"password\":\"Password@123\",\n    \"password_confirmation\": \"Password@123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"register"
+							]
+						},
+						"description": "Registers a new user."
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if(pm.response.code == 200){",
+									"    pm.collectionVariables.set(\"token\", pm.response.json().data.token);",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"moustafaalwakil@gmail.com\",\n    \"password\":\"Password@123\",\n    \"device_name\": \"device\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"login"
+							]
+						},
+						"description": "Authenticates a user and returns a bearer token."
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if(pm.response.code == 204){",
+									"    pm.collectionVariables.set(\"token\", null);",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base_url}}/logout",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"logout"
+							]
+						},
+						"description": "Logs out the current authenticated user."
+					},
+					"response": []
+				}
+			],
+			"description": "You can find all authentication-related endpoints in this folder."
+		},
+		{
+			"name": "Translation Keys",
+			"item": [
+				{
+					"name": "Index",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/translation-keys",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"translation-keys"
+							],
+							"query": [
+								{
+									"key": "per_page",
+									"value": "",
+									"disabled": true
+								},
+								{
+									"key": "key",
+									"value": "",
+									"disabled": true
+								},
+								{
+									"key": "tags[0]",
+									"value": "",
+									"disabled": true
+								},
+								{
+									"key": "tags[1]",
+									"value": "",
+									"disabled": true
+								},
+								{
+									"key": "tags[2]",
+									"value": "",
+									"disabled": true
+								},
+								{
+									"key": "value",
+									"value": "",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Store",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"key\": \"auth.login.title\",\n    \"translations\": [\n        {\n            \"locale_id\": 1,\n            \"value\": \"Login\"\n        },\n        {\n            \"locale_id\": 2,\n            \"value\": \"Se connecter\"\n        },\n        {\n            \"locale_id\": 3,\n            \"value\": \"Acceso\"\n        }\n    ],\n    \"tags\": [\n        1,\n        2,\n        3\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/translation-keys",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"translation-keys"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Show",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/translation-keys/:translation_key_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"translation-keys",
+								":translation_key_id"
+							],
+							"variable": [
+								{
+									"key": "translation_key_id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"_method\": \"PUT\",\n    \"key\": \"auth.login.title-updated\",\n    \"translations\": [\n        {\n            \"locale_id\": 1,\n            \"value\": \"Auth Updated\"\n        },\n        {\n            \"locale_id\": 2,\n            \"value\": \"Se Connecter Updated\"\n        },\n        {\n            \"locale_id\": 3,\n            \"value\": \"Acceso Updated\"\n        }\n    ],\n    \"tags\": [\n        1,\n        2,\n        3\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/translation-keys/:translation_key_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"translation-keys",
+								":translation_key_id"
+							],
+							"variable": [
+								{
+									"key": "translation_key_id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Destory",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/translation-keys/:translation_key_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"translation-keys",
+								":translation_key_id"
+							],
+							"variable": [
+								{
+									"key": "translation_key_id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{token}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": ""
+		},
+		{
+			"key": "token",
+			"value": ""
+		}
+	]
+}
